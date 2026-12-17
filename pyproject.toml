@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "risk-mcp"
+version = "0.1.0"
+description = "MCP server that turns three risk projects (credit, USD/MXN, complaints) into tools for AI agents, with a tool-use evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Vladislav Smirnov" }]
+# Runtime dependencies are pinned in requirements.txt.
+
+[project.scripts]
+risk-mcp = "risk_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"

@@ -1,0 +1,43 @@
+# Single source of configuration (Constitution, article 15). Secrets live in .env, never here.
+
+random_seed: 42
+
+server:
+  name: risk-mcp
+  host: 127.0.0.1
+  port: 8000
+  log_level: WARNING
+
+# The three source projects (git submodules). Their data and models are built by their own `make` targets,
+# or copied from existing checkouts with `make artifacts`. Paths are relative to the project root.
+vendor:
+  credit:
+    root: vendor/credit-risk-strategy
+    artifacts:
+      - data/processed/loans.parquet
+      - data/processed/npv_input.parquet
+      - data/processed/scorecard_model.pkl
+  fx:
+    root: vendor/usdmxn-risk
+    artifacts:
+      - data/processed/fx.parquet
+      - data/processed/vol_forecasts.parquet
+      - data/processed/chosen_var_model.txt
+  complaints:
+    root: vendor/complaint-classifier
+    artifacts:
+      - models/tfidf.joblib
+
+limits:
+  sql_max_rows: 500
+  sql_timeout_s: 10
+  sql_max_chars: 4000
+  level_min: 0.9
+  level_max: 0.999
+  fhs_level: 0.99            # the FX project stored FHS quantiles at this level only
+  fx_min_days: 60            # fewer days than this make the backtest tests meaningless
+  traffic_light_level: 0.99  # Basel zones (4 / 9 breaches in 250 days) are defined for 99% VaR only
+  complaint_max_chars: 5000
+
+complaints:
+  backend: tfidf             # tfidf (default) | lora | ensemble, see the complaint-classifier README

@@ -1,0 +1,9 @@
+[submodule "vendor/credit-risk-strategy"]
+	path = vendor/credit-risk-strategy
+	url = https://github.com/vladislavsmirnovd/credit-risk-strategy
+[submodule "vendor/usdmxn-risk"]
+	path = vendor/usdmxn-risk
+	url = https://github.com/vladislavsmirnovd/usdmxn-risk
+[submodule "vendor/complaint-classifier"]
+	path = vendor/complaint-classifier
+	url = https://github.com/vladislavsmirnovd/complaint-classifier

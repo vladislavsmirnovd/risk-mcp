@@ -1,0 +1,17 @@
+# secrets
+.env
+
+# agent logs
+runs/*
+!runs/.gitkeep
+
+# python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# os, editors, local agent settings
+.DS_Store
+.claude/
