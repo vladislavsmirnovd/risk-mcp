@@ -19,6 +19,8 @@ lightgbm==4.7.0
 optbinning==1.1.0
 arch==9.0.0
 
+tabulate==0.10.0
+
 # Agent
 ollama==0.6.5
 anthropic==2.22.0

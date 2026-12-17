@@ -41,3 +41,36 @@ limits:
 
 complaints:
   backend: tfidf             # tfidf (default) | lora | ensemble, see the complaint-classifier README
+
+agent:
+  max_steps: 8               # model turns with tools; after that one turn without tools for the final answer
+  max_result_chars: 8000     # longer tool results are cut before they go into the model's context
+  timeout_s: 300             # per question
+  default_model: qwen2.5:7b
+
+# Every model the agent and the evaluation can use.
+# Local models: cost = seconds x assumed price of a comparable cloud GPU (same assumption as complaint-classifier).
+# API models: cost = tokens x list price.
+local_usd_per_hour: 0.53     # NVIDIA T4 on demand
+models:
+  qwen2.5:7b:
+    provider: ollama
+    num_ctx: 16384           # Ollama's default window silently cuts long prompts; eight tool schemas need more
+  llama3.1:8b:
+    provider: ollama
+    num_ctx: 16384
+  qwen3:8b:
+    provider: ollama
+    num_ctx: 16384
+    think: false             # answers directly, like the other two
+  claude-opus-5-5:           # optional, runs only with credentials (see .env.example)
+    provider: anthropic
+    effort: medium
+    max_tokens: 16000
+    usd_per_mtok_in: 4.00
+    usd_per_mtok_out: 20.00
+
+eval:
+  n_bootstrap: 10000
+  models: [qwen2.5:7b, llama3.1:8b, qwen3:8b]
+  optional_models: [claude-opus-5-5]   # added with --with-api

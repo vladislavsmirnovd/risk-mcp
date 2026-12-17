@@ -66,7 +66,8 @@ def fx_var(
     passes Kupiec or Christoffersen, how it behaved in a crisis, average VaR. To turn VaR into a maximum position
     size use fx_limit instead.
 
-    The data are daily out-of-sample forecasts from 2015-01-02 to 2026-12-14. A period must have at least 60 trading
+    For a limited period pass both start and end: the year 2017 is start 2017-01-01 and end 2017-12-31. Without dates the
+    whole history is used: daily out-of-sample forecasts from 2015-01-02 to 2026-12-14. A period must have at least 60 trading
     days. A test passes when its p-value is above 0.05. Traffic-light shares exist only at level 0.99 and for periods of
     250 days or more; otherwise they are null and the note says why.
     """

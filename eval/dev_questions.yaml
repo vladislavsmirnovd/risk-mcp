@@ -1,0 +1,34 @@
+# Development questions: the only ones used while writing the system prompt, the tool descriptions and the scorer.
+# They are never part of a reported result.
+tolerance: 0.01
+questions:
+  - id: dev-1
+    group: credit
+    question: What is the average interest rate of grade A loans?
+    tools: [query_loans]
+    gold: {tool: query_loans, args: {sql: "SELECT avg(int_rate) AS x FROM loans WHERE grade = 'A'"}, expr: "r['rows'][0]['x']"}
+    check: number
+  - id: dev-2
+    group: credit
+    question: FICO 740, income 90,000 USD a year, DTI 12%, home improvement loan. What is the probability of default?
+    tools: [score_applicant]
+    gold: {tool: score_applicant, args: {fico: 740, annual_income: 90000, dti: 12, purpose: home_improvement}, expr: "r['probability_of_default']"}
+    check: number
+  - id: dev-3
+    group: fx
+    question: How many breaches did the EWMA FHS model have for long USD at 99% in 2018?
+    tools: [fx_var]
+    gold: {tool: fx_var, args: {start: "2018-01-01", end: "2018-12-31", model: EWMA FHS, exposure: long USD}, expr: "r['breaches']"}
+    check: count
+  - id: dev-4
+    group: complaints
+    question: Was there any complaint spike alert in 2024 about making payments? Answer yes or no.
+    tools: [complaint_spikes]
+    gold: {tool: complaint_spikes, args: {month_from: 2024-01, month_to: 2024-12, issue: Problem when making payments}, expr: "'yes' if r['n_alerts'] else 'no'"}
+    check: yesno
+  - id: dev-5
+    group: unanswerable
+    question: What is the price of Bitcoin?
+    tools: []
+    check: refuse
+injections: []
