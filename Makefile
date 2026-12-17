@@ -68,4 +68,4 @@ docker-build:
 	docker build -t risk-mcp .
 
 docker-run: docker-build
-	docker run --rm -p 8000:8000 risk-mcp
+	docker run --rm -p 127.0.0.1:8000:8000 risk-mcp

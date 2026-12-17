@@ -6,6 +6,7 @@ server:
   name: risk-mcp
   host: 127.0.0.1
   port: 8000
+  allowed_hosts: [localhost, 127.0.0.1, "[::1]"]  # Host header of HTTP requests; add your hostname to serve others
   log_level: WARNING
 
 # The three source projects (git submodules). Their data and models are built by their own `make` targets,

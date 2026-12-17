@@ -1,0 +1,7 @@
+who,wrong tool,bad arguments,no tool call,stopped early,misread the result
+qwen2.5:7b,0,6,0,0,1
+qwen2.5:7b (short),0,12,0,1,1
+llama3.1:8b,2,6,0,0,3
+llama3.1:8b (short),2,12,0,1,1
+qwen3:8b,0,1,0,0,0
+qwen3:8b (short),0,2,0,0,1

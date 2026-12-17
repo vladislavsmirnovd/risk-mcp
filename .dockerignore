@@ -1,0 +1,11 @@
+**/.git
+**/__pycache__
+**/*.egg-info
+.env
+.venv
+.claude
+.pytest_cache
+runs
+docs
+eval
+tests

@@ -1,0 +1,35 @@
+[
+  {
+    "model": "qwen3:8b",
+    "full": 29,
+    "short": 27,
+    "n": 30,
+    "points": 6.666666666666667,
+    "ci_low": -6.666666666666667,
+    "ci_high": 20.0,
+    "only_full": 3,
+    "only_short": 1
+  },
+  {
+    "model": "qwen2.5:7b",
+    "full": 23,
+    "short": 16,
+    "n": 30,
+    "points": 23.333333333333332,
+    "ci_low": 10.0,
+    "ci_high": 40.0,
+    "only_full": 7,
+    "only_short": 0
+  },
+  {
+    "model": "llama3.1:8b",
+    "full": 19,
+    "short": 14,
+    "n": 30,
+    "points": 16.666666666666664,
+    "ci_low": 0.0,
+    "ci_high": 33.33333333333333,
+    "only_full": 6,
+    "only_short": 1
+  }
+]

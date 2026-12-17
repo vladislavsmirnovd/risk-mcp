@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 
 from mcp.server import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
 
 from . import __version__, prompts, resources
@@ -59,7 +60,11 @@ def main() -> None:
     if args.transport == "stdio":
         mcp.run()
     else:
-        mcp.run(transport="streamable-http", host=args.host, port=args.port)
+        # Set explicitly, because the SDK turns the Host check off when it listens on 0.0.0.0 (as it has to in Docker).
+        # Without the check, a web page could reach a local server through a DNS name that points to 127.0.0.1.
+        hosts = [h + p for h in cfg["allowed_hosts"] for p in ("", ":*")]
+        security = TransportSecuritySettings(allowed_hosts=hosts, allowed_origins=[f"http://{h}" for h in hosts])
+        mcp.run(transport="streamable-http", host=args.host, port=args.port, transport_security=security)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,12 @@ def test_numbers(text, gold, ok):
     assert score.matches_number(score.final_answer(text), gold, 0.01) is ok
 
 
+def test_a_tool_call_typed_as_text_is_not_an_answer():
+    text = 'Let me fix the call.\n\n{"name": "complaint_spikes", "parameters": {"month_from":"2023-01","month_to":"2023-12"}}'
+    assert score.final_answer(text) == "Let me fix the call."
+    assert not score.is_correct(q("label"), text, ["2023-12"], 0.01)
+
+
 def q(check, **kw):
     return {"id": "x", "group": "credit", "check": check, "tools": ["fx_var"], **kw}
 

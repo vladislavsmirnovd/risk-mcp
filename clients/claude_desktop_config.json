@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "risk-mcp": {
+      "command": "/ABSOLUTE/PATH/TO/risk-mcp/.venv/bin/python",
+      "args": ["-m", "risk_mcp.server"]
+    }
+  }
+}

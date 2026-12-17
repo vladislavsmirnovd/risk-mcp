@@ -1,4 +1,6 @@
 """MCP round trip: what a client sees, in process, over stdio and over Streamable HTTP."""
+import http.client
+import json
 import socket
 import subprocess
 import sys
@@ -48,11 +50,21 @@ async def test_surface_over_stdio():
         assert r.structured_content["static_limit_usd"] == 9_000_000
 
 
+def post_initialize(port: int, host: str) -> int:
+    body = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+        "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}}
+    c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    c.request("POST", "/mcp", json.dumps(body), {"Host": host, "Content-Type": "application/json",
+                                                 "Accept": "application/json, text/event-stream"})
+    return c.getresponse().status
+
+
 async def test_surface_over_http():
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
-    proc = subprocess.Popen([sys.executable, "-m", "risk_mcp.server", "--transport", "http", "--port", str(port)])
+    # 0.0.0.0 as in the Docker image: the Host check must stay on there too.
+    proc = subprocess.Popen([sys.executable, "-m", "risk_mcp.server", "--transport", "http", "--host", "0.0.0.0", "--port", str(port)])
     try:
         for _ in range(120):
             try:
@@ -64,6 +76,8 @@ async def test_surface_over_http():
             await check_surface(c)
             r = await c.call_tool("complaint_spikes", {"month_from": "2025-01", "month_to": "2025-01"})
             assert r.structured_content["n_alerts"] == 4
+        assert post_initialize(port, f"localhost:{port}") == 200
+        assert post_initialize(port, "evil.example") == 421
     finally:
         proc.terminate()
         proc.wait(10)
