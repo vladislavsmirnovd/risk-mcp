@@ -102,12 +102,12 @@ A cloud model can be added to the benchmark with `python eval/run_eval.py --with
 ## How it works
 
 ```mermaid
-flowchart LR
-    U([Question]) --> L[Agent loop<br/>Claude Code, Claude Desktop<br/>or python -m risk_mcp.agent]
+flowchart TB
+    U([Question]) --> L[Agent loop<br/>Claude Code, Claude Desktop or python -m risk_mcp.agent]
     L <-->|tool schemas, calls, results| M[Model<br/>Ollama or Claude API]
-    L <-->|MCP over stdio<br/>or Streamable HTTP| S[risk-mcp server]
-    S --> G[Guards<br/>read-only SQL, input checks]
-    G --> V[Code of the three projects<br/>git submodules]
+    L <-->|MCP over stdio or Streamable HTTP| S[risk-mcp server]
+    S --> G[Guards: read-only SQL, input checks]
+    G --> V[Code of the three projects, git submodules]
 ```
 
 - **Nothing is copied.** Tools call the original code of each project, pinned as a git submodule.
