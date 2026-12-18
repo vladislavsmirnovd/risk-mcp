@@ -5,6 +5,10 @@ versions follow [SemVer](https://semver.org/). Rules for what must be recorded: 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-18
+
+First public release.
+
 ### Added
 - Repository skeleton: `CONSTITUTION.md`, `CHANGELOG.md`, pinned `requirements.txt` (Python 3.11, `mcp==2.3.0`).
 - The three source projects as git submodules under `vendor/`.
@@ -35,3 +39,6 @@ versions follow [SemVer](https://semver.org/). Rules for what must be recorded: 
 ### Deviations from the spec
 - See `NOTES.md`, section *Deviations from the spec*: submodules instead of editable installs, parquet instead of a DuckDB
   file, five resources instead of four, `ping` behind a flag, one trailing semicolon accepted, optional `score_model`.
+
+[Unreleased]: https://github.com/vladislavsmirnovd/risk-mcp/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/vladislavsmirnovd/risk-mcp/releases/tag/v0.1.0

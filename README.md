@@ -1,5 +1,10 @@
 # risk-mcp: three risk projects as tools for an AI agent
 
+![Python 3.11](https://img.shields.io/badge/python-3.11-3776ab)
+![MCP Python SDK 2.3](https://img.shields.io/badge/MCP%20SDK-2.3-6e56cf)
+![Transports](https://img.shields.io/badge/transports-stdio%20%7C%20Streamable%20HTTP-2b7489)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 **The best local model, Qwen3-8B, solved 29 of 30 risk questions with these tools (97%, 95% CI 90–100%). Detailed tool descriptions
 added 23 points for Qwen2.5-7B and 17 for Llama-3.1-8B; for Qwen3-8B the gain was 7 points, within the noise.**
 
@@ -80,7 +85,8 @@ files from existing checkouts: `make artifacts CREDIT=/path FX=/path COMPLAINTS=
 names the missing file.
 
 ```bash
-make ask Q="What was the default rate of grade C loans?" MODEL=qwen3:8b    # needs Ollama and the model
+make ask Q="What was the default rate of grade C loans?" MODEL=qwen3:8b
+                       # the agent; needs Ollama with that model
 make docker-run        # the same HTTP server in a container, local access only
 make inspect           # MCP Inspector
 make test              # tests, including 17 malicious SQL queries
@@ -95,11 +101,13 @@ A cloud model can be added to the benchmark with `python eval/run_eval.py --with
 
 ## How it works
 
-```
-question ─► agent loop ─► model (Ollama or Claude API)
-               ▲   │  tool call: name + JSON arguments
-   tool result │   ▼
-             MCP client ──stdio / HTTP──► risk-mcp server ─► guards ─► code of the three projects (submodules)
+```mermaid
+flowchart LR
+    U([Question]) --> L[Agent loop<br/>Claude Code, Claude Desktop<br/>or python -m risk_mcp.agent]
+    L <-->|tool schemas, calls, results| M[Model<br/>Ollama or Claude API]
+    L <-->|MCP over stdio<br/>or Streamable HTTP| S[risk-mcp server]
+    S --> G[Guards<br/>read-only SQL, input checks]
+    G --> V[Code of the three projects<br/>git submodules]
 ```
 
 - **Nothing is copied.** Tools call the original code of each project, pinned as a git submodule.
